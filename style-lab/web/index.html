@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文风实验室 · Stylistics Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================ 信封开场 -->
+<div id="cover" class="cover">
+  <div class="cover-frame"></div>
+  <div class="cover-inner">
+    <header class="cover-head">
+      <div class="cover-eyebrow">STYLISTICS LAB</div>
+      <h1 class="cover-title">文风实验室</h1>
+      <div class="cover-rule"><i></i></div>
+      <p class="cover-sub">把一段英文小说放进来，看它是怎么写出来的</p>
+    </header>
+
+    <div class="env-stage">
+      <div class="env-shadow"></div>
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="拆开信封，进入文风实验室">
+        <div class="env-back"></div>
+
+        <div class="env-letter" aria-hidden="true">
+          <div class="letter-inner">
+            <div class="letter-to">致 · 一位读小说的人</div>
+            <p>这封信里没有答案，只有一台显微镜。<br>拆开它，把一段英文文字放进来，<br>你会看见句子、词、人物与他们的关系。</p>
+            <div class="letter-sign">文风实验室</div>
+          </div>
+        </div>
+
+        <div class="env-front"></div>
+
+        <div class="env-flap"></div>
+
+        <div class="env-address">
+          <span>To</span>
+          <b>一位读小说的人</b>
+        </div>
+
+        <div class="env-stamp">
+          <img src="img/shakespeare.jpg" alt="">
+          <span>POSTAGE</span>
+        </div>
+
+        <div class="env-seal">文</div>
+      </div>
+    </div>
+
+    <button class="cover-hint" id="openEnvBtn" type="button">轻触信封 · 拆开这封信</button>
+  </div>
+</div>
+
+<!-- ============================================================ 应用 -->
+<div id="app" class="app">
+  <aside class="side">
+    <div class="side-brand">
+      <span class="seal-mini">文</span>
+      <div class="side-brand-txt">
+        <b>文风实验室</b>
+        <span>STYLISTICS LAB</span>
+      </div>
+    </div>
+
+    <div class="side-excerpt" id="sideExcerpt" hidden>
+      <div class="se-portrait" id="sidePortrait"></div>
+      <div class="se-meta">
+        <b id="sideAuthor"></b>
+        <span id="sideWork"></span>
+      </div>
+    </div>
+
+    <nav class="side-nav" id="sideNav">
+      <div class="nav-group">阅读台</div>
+      <button class="nav-item active" data-view="workspace" type="button">
+        <svg viewBox="0 0 24 24"><path d="M5 4h10.5A2.5 2.5 0 0 1 18 6.5V20H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H18"/><path d="M9 8h5"/></svg>
+        <span>原文与样例</span>
+      </button>
+      <button class="nav-item" data-view="library" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 5h4.6v14H4zM9.6 5h4.6v14H9.6z"/><path d="M15.2 5.9l3.7.9-3 12.9-3.6-.9"/></svg>
+        <span>文学样例库</span>
+      </button>
+
+      <div class="nav-group">文本细读</div>
+      <button class="nav-item" data-view="syntax" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>
+        <span>文风句法分析</span><em class="nav-mark"></em>
+      </button>
+      <button class="nav-item" data-view="lexical" type="button">
+        <svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="12" font-family="Georgia, serif" fill="currentColor" stroke="none">Aa</text></svg>
+        <span>词汇丰富度</span><em class="nav-mark"></em>
+      </button>
+      <button class="nav-item" data-view="tokens" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 7h11M3 12h7M3 17h12"/><circle cx="18.5" cy="7" r="2.2"/><circle cx="16" cy="17" r="2.2"/></svg>
+        <span>分词与停用词</span><em class="nav-mark"></em>
+      </button>
+
+      <div class="nav-group">人物研究</div>
+      <button class="nav-item" data-view="emotion" type="button">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.6A4 4 0 0 1 12 7.6 4 4 0 0 1 19 10.4C19 15.6 12 20 12 20z"/></svg>
+        <span>人物情感分析</span><em class="nav-mark"></em>
+      </button>
+      <button class="nav-item" data-view="relations" type="button">
+        <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.4 11l7.2-4M8.4 13l7.2 4"/></svg>
+        <span>人物关系图</span><em class="nav-mark"></em>
+      </button>
+
+      <div class="nav-group">文体与证据</div>
+      <button class="nav-item" data-view="features" type="button">
+        <svg viewBox="0 0 24 24"><path d="M20 4c-6.5 1-10.6 4.2-12.6 9.2L5.4 19l5.8-2C16.2 15 19.2 11 20 4z"/><path d="M7.5 16.5l4-4"/></svg>
+        <span>文体特征与模仿</span><em class="nav-mark"></em>
+      </button>
+      <button class="nav-item" data-view="annot" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16l9.2-11 3.2 2.7L10.2 18.7 6 19.6z"/></svg>
+        <span>原文标注</span><em class="nav-mark"></em>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-model"><i class="dot" id="modelDot"></i><span id="modelState">读取模型状态…</span></div>
+      <button class="side-resel" id="reselBtn" type="button">重新封印信封</button>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <div class="topline">
+      <div class="crumb"><span id="crumbGroup">阅读台</span><i>/</i><span id="crumbView">原文与样例</span></div>
+      <div class="top-excerpt" id="topExcerpt" hidden>
+        <span class="te-avatar" id="topAvatar"></span>
+        <span class="te-meta" id="topMeta"></span>
+      </div>
+    </div>
+
+    <!-- ------------------------------------------------ 1 原文与样例 -->
+    <section class="view" id="view-workspace">
+      <header class="view-head">
+        <div class="eyebrow">READING DESK</div>
+        <h1>原文与样例</h1>
+        <p>贴入一段英文文学文本，或从馆藏样例里挑一段。硬指标在本地算好，模型只负责讲解与人物关系。</p>
+      </header>
+
+      <div class="ws-grid">
+        <div class="card desk">
+          <div class="card-head">
+            <h3>原文手稿</h3>
+            <span class="counter" id="wordCount">0 词</span>
+          </div>
+          <textarea id="text" spellcheck="false" placeholder="Paste an excerpt here…"></textarea>
+
+          <div class="bench-row">
+            <span class="mini-label">对比基准</span>
+            <div class="chips ref-chips" id="refChips"></div>
+          </div>
+
+          <div class="desk-actions">
+            <button id="runBtn" class="btn-wine" type="button">开始细读</button>
+            <button id="clearBtn" class="btn-text" type="button">清空</button>
+            <span class="run-error" id="errorMsg"></span>
+          </div>
+          <div class="run-status" id="runStatus" hidden></div>
+        </div>
+
+        <div class="ws-side">
+          <div class="card">
+            <div class="card-head">
+              <h3>馆藏样例</h3>
+              <button class="link-btn" id="toLibrary" type="button">全部样例 →</button>
+            </div>
+            <div class="quick-samples" id="quickSamples"></div>
+          </div>
+
+          <div class="card note-card">
+            <h3>怎么读</h3>
+            <ul>
+              <li><b>硬指标</b>由本地算法计算，换基准也不变。</li>
+              <li><b>模型</b>只讲文本怎么运作，不打分、不改作文。</li>
+              <li><b>引用</b>逐字回原文核对，找不到的会被丢弃。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------ 2 文学样例库 -->
+    <section class="view" id="view-library" hidden>
+      <header class="view-head">
+        <div class="eyebrow">EXCERPT LIBRARY</div>
+        <h1>文学样例库</h1>
+        <p>十五段公版英文文学选段，各自带着不同的句法、语气与人物关系。点一张卡片，直接开始细读。</p>
+      </header>
+      <div class="lib-filters" id="libFilters"></div>
+      <div class="library-grid" id="libraryGrid"></div>
+    </section>
+
+    <!-- ------------------------------------------------ 3 文风句法分析 -->
+    <section class="view" id="view-syntax" hidden>
+      <header class="view-head">
+        <div class="eyebrow">SYNTAX &amp; RHYTHM</div>
+        <h1>文风句法分析</h1>
+        <p>句长、节奏、标点与句式分布：看句子怎么呼吸。</p>
+      </header>
+      <div id="syntaxBody"></div>
+    </section>
+
+    <!-- ------------------------------------------------ 4 词汇丰富度 -->
+    <section class="view" id="view-lexical" hidden>
+      <header class="view-head">
+        <div class="eyebrow">LEXICAL RICHNESS</div>
+        <h1>词汇丰富度</h1>
+        <p>用词有多宽、有多难，重复与一次词各占多少。</p>
+      </header>
+      <div id="lexicalBody"></div>
+    </section>
+
+    <!-- ------------------------------------------------ 5 分词与停用词 -->
+    <section class="view" id="view-tokens" hidden>
+      <header class="view-head">
+        <div class="eyebrow">TOKENS &amp; STOPWORDS</div>
+        <h1>分词与停用词</h1>
+        <p>先把文本切成词，再拿掉功能词，看真正承载意义的实词。</p>
+      </header>
+      <div id="tokensBody"></div>
+    </section>
+
+    <!-- ------------------------------------------------ 6 人物情感分析 -->
+    <section class="view" id="view-emotion" hidden>
+      <header class="view-head">
+        <div class="eyebrow">CHARACTER &amp; EMOTION</div>
+        <h1>人物情感分析</h1>
+        <p>从动作、对话、心理与叙述者用词里，找人物此刻的情绪与性格线索。</p>
+      </header>
+      <div id="emotionBody"></div>
+    </section>
+
+    <!-- ------------------------------------------------ 7 人物关系图 -->
+    <section class="view" id="view-relations" hidden>
+      <header class="view-head">
+        <div class="eyebrow">CHARACTER RELATIONS</div>
+        <h1>人物关系图</h1>
+        <p>谁和谁站在一起，谁在算计谁：每条关系都要有原文证据。</p>
+      </header>
+      <div id="relationsBody"></div>
+    </section>
+
+    <!-- ------------------------------------------------ 8 文体特征与模仿 -->
+    <section class="view" id="view-features" hidden>
+      <header class="view-head">
+        <div class="eyebrow">STYLE &amp; IMITATION</div>
+        <h1>文体特征与模仿</h1>
+        <p>这段文字怎么写出来的，以及你可以怎么练。</p>
+      </header>
+      <div id="featuresBody"></div>
+    </section>
+
+    <!-- ------------------------------------------------ 9 原文标注 -->
+    <section class="view" id="view-annot" hidden>
+      <header class="view-head">
+        <div class="eyebrow">CLOSE READING</div>
+        <h1>原文标注</h1>
+        <p>模型引用的每一处证据，都回到原文标出来。点击别处的引文也会跳到这里。</p>
+      </header>
+      <div class="annot-legend">
+        <span><i class="lg-style"></i>文体证据</span>
+        <span><i class="lg-char"></i>人物线索</span>
+        <span><i class="lg-rel"></i>关系证据</span>
+      </div>
+      <div class="card"><div id="annotBody" class="annot-text"></div></div>
+    </section>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
